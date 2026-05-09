@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buzz - AI Video Dubbing | English to Hindi</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #1a1a1a;
+            --bg-tertiary: #262626;
+            --bg-card: #171717;
+            --text-primary: #ffffff;
+            --text-secondary: #a3a3a3;
+            --border: #262626;
+            --accent: #ff4500;
+            --accent-hover: #e03e00;
+            --green: #10b981;
+            --blue: #3b82f6;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+      .hidden { display: none!important; }
+
+        /* Header */
+      .header {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+      .nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+      .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+      .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #ff4500, #ff6b35);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+      .badge {
+            background: var(--accent);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+      .nav-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+      .btn {
+            padding: 0.6rem 1.25rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+
+      .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+      .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+      .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+      .btn-secondary:hover {
+            background: #333;
+        }
+
+        /* Hero */
+      .hero {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+      .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ff4500, #ff6b35, #ffa500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+      .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+      .stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+      .stat-item {
+            text-align: center;
+        }
+
+      .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+      .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Main Container */
+      .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Upload Section */
+      .upload-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+      .upload-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+      .upload-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--bg-tertiary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+      .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+      .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+      .url-input {
+            width: 100%;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            padding: 1rem;
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            outline: none;
+        }
+
+      .url-input:focus {
+            border-color: var(--accent);
+        }
+
+      .language-select {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+      .select-wrapper {
+            position: relative;
+        }
+
+      .select-wrapper select {
+            width: 100%;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            padding: 0.75rem;
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            cursor: pointer;
+            appearance: none;
+        }
+
+      .convert-btn {
+            width: 100%;
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+      .convert-btn:hover:not(:disabled) {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+      .convert-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Processing */
+      .processing {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+      .spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid var(--bg-tertiary);
+            border-top: 4px solid var(--accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1.5rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+      .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--bg-tertiary);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 1.5rem 0;
+        }
+
+      .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), #ff6b35);
+            transition: width 0.3s;
+        }
+
+      .progress-text {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+      .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+        }
+
+      .step {
+            flex: 1;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+      .step.active {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+      .step.completed {
+            color: var(--green);
+        }
+
+        /* Result */
+      .result-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+      .result-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+      .result-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+      .success-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+      .video-preview {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+      .video-preview video {
+            width: 100%;
+            height: 100%;
+        }
+
+      .result-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+      .info-card {
+            background: var(--bg-tertiary);
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+      .info-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.25rem;
+        }
+
+      .info-value {
+            font-weight: 600;
+        }
+
+      .download-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+      .download-btn {
+            flex: 1;
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+      .download-btn:hover {
+            background: var(--accent-hover);
+        }
+
+        /* Features */
+      .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+      .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            border-radius: 12px;
+        }
+
+      .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--bg-tertiary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+      .feature-title {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+      .feature-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+      .footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+      .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+        }
+
+      .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+        }
+
+      .footer-links a:hover {
+            color: var(--text-primary);
+        }
+
+      .contact {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+          .hero h1 { font-size: 2rem; }
+          .stats { gap: 1.5rem; }
+          .language-select { grid-template-columns: 1fr; }
+          .download-actions { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">
+                <div class="logo-icon">▶</div>
+                <span>Buzz</span>
+                <span class="badge">AI DUB</span>
+            </div>
+            <div class="nav-actions">
+                <button class="btn btn-secondary" onclick="showPricing()">Pricing</button>
+                <button class="btn btn-primary" onclick="showLogin()">Login</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>AI Video Dubbing in Hindi</h1>
+        <p>Convert any YouTube video or movie to Hindi with perfect lip-sync AI</p>
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">10M+</div>
+                <div class="stat-label">Videos Dubbed</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Languages</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">99%</div>
+                <div class="stat-label">Accuracy</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Upload Section -->
+        <div class="upload-section" id="uploadSection">
+            <div class="upload-header">
+                <div class="upload-icon">🎬</div>
+                <div>
+                    <h2>Dub Your Video</h2>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Paste YouTube URL or upload file</p>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Video URL</label>
+                <input type="text" class="url-input" id="videoUrl" placeholder="https://youtube.com/watch?v=... or any video URL">
+            </div>
+
+            <div class="input-group">
+                <label>Select Languages</label>
+                <div class="language-select">
+                    <div class="select-wrapper">
+                        <select id="fromLang">
+                            <option value="auto">Auto Detect</option>
+                            <option value="en">English</option>
+                            <option value="ja">Japanese</option>
+                            <option value="ko">Korean</option>
+                            <option value="es">Spanish</option>
+                            <option value="fr">French</option>
+                            <option value="de">German</option>
+                            <option value="zh">Chinese</option>
+                        </select>
+                    </div>
+                    <div class="select-wrapper">
+                        <select id="toLang">
+                            <option value="hi">Hindi 🇮🇳</option>
+                            <option value="ur">Urdu 🇵🇰</option>
+                            <option value="ta">Tamil</option>
+                            <option value="te">Telugu</option>
+                            <option value="bn">Bengali</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <button class="convert-btn" id="convertBtn" onclick="startDubbing()">
+                <span>🚀</span> Start Dubbing to Hindi
+            </button>
+        </div>
+
+        <!-- Processing Section -->
+        <div class="processing hidden" id="processingSection">
+            <div class="spinner"></div>
+            <h3 id="processTitle">Processing Your Video...</h3>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+            <p class="progress-text" id="progressText">Initializing AI engine...</p>
+            <div class="progress-steps">
+                <div class="step" id="step1">⬇️ Downloading</div>
+                <div class="step" id="step2">🎤 Extracting Audio</div>
+                <div class="step" id="step3">🔤 Transcribing</div>
+                <div class="step" id="step4">🌐 Translating</div>
+                <div class="step" id="step5">🎙️ Dubbing</div>
+                <div class="step" id="step6">✅ Finalizing</div>
+            </div>
+        </div>
+
+        <!-- Result Section -->
+        <div class="result-section hidden" id="resultSection">
+            <div class="result-header">
+                <div class="result-title">
+                    <div class="success-icon">✓</div>
+                    <div>
+                        <h2>Your Video is Ready!</h2>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Hindi dubbed version with perfect sync</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="video-preview">
+                <video id="resultVideo" controls>
+                    <source src="" type="video/mp4">
+                </video>
+            </div>
+
+            <div class="result-info">
+                <div class="info-card">
+                    <div class="info-label">Original Language</div>
+                    <div class="info-value" id="originalLang">English</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">Dubbed Language</div>
+                    <div class="info-value">Hindi 🇮🇳</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">Duration</div>
+                    <div class="info-value" id="videoDuration">12:34</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">Quality</div>
+                    <div class="info-value">1080p HD</div>
+                </div>
+            </div>
+
+            <div class="download-actions">
+                <button class="download-btn" onclick="downloadVideo()">
+                    <span>⬇️</span> Download MP4
+                </button>
+                <button class="download-btn" style="background: var(--bg-tertiary);" onclick="downloadSubtitles()">
+                    <span>📄</span> Download Subtitles
+                </button>
+            </div>
+        </div>
+
+        <!-- Features -->
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <div class="feature-title">Perfect Lip-Sync</div>
+                <div class="feature-desc">AI matches mouth movements with Hindi audio for natural dubbing</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <div class="feature-title">Lightning Fast</div>
+                <div class="feature-desc">Process 1-hour video in just 5 minutes using Llama AI</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎙️</div>
+                <div class="feature-title">Natural Voice</div>
+                <div class="feature-desc">Human-like Hindi voices with emotion and tone matching</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📝</div>
+                <div class="feature-title">Auto Subtitles</div>
+                <div class="feature-desc">Generate Hindi subtitles with timestamps automatically</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌍</div>
+                <div class="feature-title">50+ Languages</div>
+                <div class="feature-desc">Translate from any language to Hindi, Urdu, Tamil & more</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <div class="feature-title">Secure & Private</div>
+                <div class="feature-desc">Your videos are encrypted and deleted after 24 hours</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="#">About</a>
+            <a href="#">Pricing</a>
+            <a href="#">API</a>
+            <a href="#">Help</a>
+            <a href="#">Terms</a>
+        </div>
+        <div class="contact">
+            <p>© 2026 Buzz AI. All rights reserved.</p>
+            <p>Contact: 0305 8704975 | shaneheider1978@gmail.com</p>
+        </div>
+    </footer>
+
+    <script>
+        // State
+        let currentStep = 0;
+        let isProcessing = false;
+
+        // Mock video data for demo
+        const mockVideoUrl = 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4';
+
+        // Start Dubbing Process
+        async function startDubbing() {
+            const url = document.getElementById('videoUrl').value.trim();
+            if (!url) {
+                alert('Please enter a video URL');
+                return;
+            }
+
+            if (isProcessing) return;
+            isProcessing = true;
+
+            // Show processing UI
+            document.getElementById('uploadSection').classList.add('hidden');
+            document.getElementById('processingSection').classList.remove('hidden');
+            document.getElementById('resultSection').classList.add('hidden');
+
+            // Simulate processing steps
+            const steps = [
+                { id: 'step1', text: 'Downloading video from URL...', duration: 2000 },
+                { id: 'step2', text: 'Extracting audio track...', duration: 1500 },
+                { id: 'step3', text: 'Transcribing with Whisper AI...', duration: 3000 },
+                { id: 'step4', text: 'Translating to Hindi with Llama 3...', duration: 2000 },
+                { id: 'step5', text: 'Generating Hindi voice with TTS...', duration: 3500 },
+                { id: 'step6', text: 'Syncing audio with video...', duration: 2000 }
+            ];
+
+            for (let i = 0; i < steps.length; i++) {
+                const step = steps[i];
+                const progress = ((i + 1) / steps.length) * 100;
+
+                // Update UI
+                document.getElementById('processTitle').textContent = step.text;
+                document.getElementById('progressFill').style.width = progress + '%';
+                document.getElementById('progressText').textContent = `Step ${i + 1} of ${steps.length}`;
+
+                // Update steps
+                steps.forEach((s, idx) => {
+                    const el = document.getElementById(s.id);
+                    el.classList.remove('active', 'completed');
+                    if (idx < i) el.classList.add('completed');
+                    else if (idx === i) el.classList.add('active');
+                });
+
+                await new Promise(r => setTimeout(r, step.duration));
+            }
+
+            // Show result
+            showResult(url);
+            isProcessing = false;
+        }
+
+        function showResult(originalUrl) {
+            document.getElementById('processingSection').classList.add('hidden');
+            document.getElementById('resultSection').classList.remove('hidden');
+
+            // Set video
+            document.getElementById('resultVideo').src = mockVideoUrl;
+
+            // Set info
+            const fromLang = document.getElementById('fromLang');
+            const fromText = fromLang.options[fromLang.selectedIndex].text;
+            document.getElementById('originalLang').textContent = fromText;
+
+            // Scroll to result
+            document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function downloadVideo() {
+            alert('Download started! In production, this would download the dubbed MP4 file.');
+            // Real implementation: window.location.href = 'your-dubbed-video-url.mp4';
+        }
+
+        function downloadSubtitles() {
+            const srt = `1\n00:00:00,000 --> 00:00:05,000\nनमस्ते, Buzz AI में आपका स्वागत है\n\n2\n00:00:05,000 --> 00:00:10,000\nयह वीडियो अब हिंदी में डब किया गया है`;
+            const blob = new Blob([srt], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'subtitles-hindi.srt';
+            a.click();
+        }
+
+        function showPricing() {
+            alert('Pricing Plans:\n\n🆓 Free: 5 videos/month\n💎 Pro: $9/mo - 100 videos\n🚀 Enterprise: Custom\n\nContact: 0305 8704975');
+        }
+
+        function showLogin() {
+            alert('Login feature coming soon!\n\nFor now, all features are free to test.\n\nContact: shaneheider1978@gmail.com');
+        }
+
+        // Auto-fill demo URL
+        document.getElementById('videoUrl').value = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
+
+        // Theme toggle
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme');
+            document.documentElement.setAttribute('data-theme', current === 'dark'? 'light' : 'dark');
+        }
+    </script>
+    <script src=script.js></script>
+</body>
+</html>
